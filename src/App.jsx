@@ -11,15 +11,12 @@ import {
   Eye,
   HeartHandshake,
   Image as ImageIcon,
-  Layers3,
-  LineChart,
   Megaphone,
   MessageCircleHeart,
   MonitorCog,
   SearchCheck,
   ShieldCheck,
   Sparkles,
-  Target,
   TrendingUp,
   Users,
 } from 'lucide-react'
@@ -243,7 +240,7 @@ function App() {
           </AnimatePresence>
         </section>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
+        <div className="grid gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
           <Thumbnails current={current} onSelect={goTo} />
           <Controls current={current} total={slides.length} onSelect={goTo} />
         </div>
@@ -599,29 +596,51 @@ function MetricRow({ icon: Icon, label, value }) {
 }
 
 function Thumbnails({ current, onSelect }) {
+  const currentSlide = slides[current]
+
   return (
-    <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-12">
-      {slides.map((slide, index) => (
-        <button
-          key={slide.title}
-          type="button"
-          onClick={() => onSelect(index)}
-          className={`rounded-[var(--radius-sm)] border p-3 text-left transition duration-200 ${current === index ? 'border-[var(--color-primary-dark)] bg-white shadow-[var(--shadow-sm)]' : 'border-[var(--color-border)] bg-white/56 hover:bg-white/88'}`}
-        >
-          <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary-ultra-soft)] text-[var(--color-primary-deep)]">
-            {index === 0 ? <CalendarHeart size={16} /> : index < 4 ? <Target size={16} /> : index < 8 ? <LineChart size={16} /> : <Layers3 size={16} />}
-          </span>
-          <span className="block text-xs font-extrabold uppercase tracking-[0.13em] text-[var(--color-text-muted)]">Slide {index + 1}</span>
-          <span className="mt-1 line-clamp-2 block text-sm font-extrabold text-[var(--color-text-main)]">{slide.eyebrow}</span>
-        </button>
-      ))}
+    <nav className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/64 px-4 py-3 shadow-[var(--shadow-sm)] backdrop-blur">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="min-w-0">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+            {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+          </p>
+          <p className="heading mt-1 truncate text-base font-bold text-[var(--color-text-strong)]">
+            {currentSlide.eyebrow}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 xl:justify-end">
+          {slides.map((slide, index) => {
+            const active = current === index
+
+            return (
+              <button
+                key={slide.title}
+                type="button"
+                aria-label={`Ir a slide ${index + 1}: ${slide.eyebrow}`}
+                title={slide.eyebrow}
+                onClick={() => onSelect(index)}
+                className={`group flex h-9 items-center rounded-full border transition duration-200 ${
+                  active
+                    ? 'border-[var(--color-primary-dark)] bg-[var(--color-primary-deep)] px-3 text-white shadow-[var(--shadow-sm)]'
+                    : 'w-9 justify-center border-[var(--color-border)] bg-white/70 text-[var(--color-primary-deep)] hover:border-[var(--color-border-strong)] hover:bg-white'
+                }`}
+              >
+                <span className="text-xs font-extrabold">{index + 1}</span>
+                {active && <span className="ml-2 hidden max-w-28 truncate text-xs font-extrabold sm:inline">{slide.eyebrow}</span>}
+              </button>
+            )
+          })}
+        </div>
+      </div>
     </nav>
   )
 }
 
 function Controls({ current, total, onSelect }) {
   return (
-    <div className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/70 p-2 shadow-[var(--shadow-sm)]">
+    <div className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/64 p-2 shadow-[var(--shadow-sm)] backdrop-blur">
       <button
         type="button"
         aria-label="Diapositiva anterior"
