@@ -19,7 +19,25 @@
 
 .slide-stage {
   aspect-ratio: 16 / 9;
-  min-height: min(68vh, 760px);
+  min-height: min(72vh, 780px);
+}
+
+.slide-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(143, 77, 91, 0.28) transparent;
+}
+
+.slide-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.slide-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(143, 77, 91, 0.28);
+}
+
+.slide-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .heading {
@@ -46,6 +64,6 @@
 @media (max-width: 900px) {
   .slide-stage {
     aspect-ratio: auto;
-    min-height: 620px;
+    min-height: 760px;
   }
 }

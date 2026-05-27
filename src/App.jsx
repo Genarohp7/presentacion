@@ -233,7 +233,7 @@ function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.99 }}
               transition={{ duration: 0.42, ease: 'easeOut' }}
-              className="relative z-10 h-full"
+              className="slide-scroll relative z-10 h-full overflow-y-auto"
             >
               <SlideContent slide={slide} />
             </motion.div>
@@ -307,7 +307,7 @@ function SlideIntro({ eyebrow, title, subtitle, light = false }) {
 
 function HeroSlide({ slide }) {
   return (
-    <div className="grid h-full lg:grid-cols-[1.05fr_0.95fr]">
+    <div className="grid min-h-full lg:grid-cols-[1.05fr_0.95fr]">
       <div className="flex flex-col justify-between p-7 md:p-12">
         <SlideIntro {...slide} />
         <div className="grid gap-3 sm:grid-cols-3">
@@ -334,7 +334,7 @@ function HeroSlide({ slide }) {
 
 function SplitSlide({ slide }) {
   return (
-    <div className="grid h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.94fr_1.06fr]">
+    <div className="grid min-h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.94fr_1.06fr]">
       <div className="flex flex-col justify-center">
         <SlideIntro {...slide} />
         <div className="mt-8 grid gap-3">
@@ -353,7 +353,7 @@ function SplitSlide({ slide }) {
 
 function ObjectivesSlide({ slide }) {
   return (
-    <div className="grid h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.88fr_1.12fr]">
+    <div className="grid min-h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.88fr_1.12fr]">
       <div className="flex flex-col justify-center">
         <SlideIntro {...slide} />
         <div className="mt-8 grid gap-3">
@@ -385,7 +385,7 @@ function ObjectivesSlide({ slide }) {
 
 function AreasSlide({ slide }) {
   return (
-    <div className="flex h-full flex-col justify-center p-7 md:p-12">
+    <div className="flex min-h-full flex-col justify-center p-7 md:p-12">
       <SlideIntro {...slide} />
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {operationalAreas.map(({ icon: Icon, title, copy }) => (
@@ -404,7 +404,7 @@ function AreasSlide({ slide }) {
 
 function ChannelsSlide({ slide }) {
   return (
-    <div className="grid h-full gap-6 p-7 md:p-12 lg:grid-cols-[1fr_0.9fr]">
+    <div className="grid min-h-full gap-6 p-7 md:p-12 lg:grid-cols-[1fr_0.9fr]">
       <ChartPanel>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -437,7 +437,7 @@ function ProviderProcessSlide({ slide }) {
   const steps = ['Identificación', 'Primer contacto', 'Presentación', 'Reunión presencial', 'Registro']
 
   return (
-    <div className="flex h-full flex-col justify-center p-7 md:p-12">
+    <div className="flex min-h-full flex-col justify-center p-7 md:p-12">
       <SlideIntro {...slide} />
       <div className="mt-10 grid gap-4 md:grid-cols-5">
         {steps.map((step, index) => (
@@ -460,7 +460,7 @@ function ProviderProcessSlide({ slide }) {
 
 function ChallengeSlide({ slide }) {
   return (
-    <div className="grid h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid min-h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="flex flex-col justify-center">
         <SlideIntro {...slide} />
         <div className="mt-8 grid gap-3">
@@ -485,7 +485,7 @@ function ChallengeSlide({ slide }) {
 
 function WorkflowSlide({ slide }) {
   return (
-    <div className="flex h-full flex-col justify-center p-7 md:p-12">
+    <div className="flex min-h-full flex-col justify-center p-7 md:p-12">
       <SlideIntro {...slide} />
       <div className="mt-8 grid gap-3 md:grid-cols-7">
         {workflow.map((step, index) => (
@@ -515,7 +515,7 @@ function SupportSlide({ slide }) {
   ]
 
   return (
-    <div className="flex h-full flex-col justify-center p-7 md:p-12">
+    <div className="flex min-h-full flex-col justify-center p-7 md:p-12">
       <SlideIntro {...slide} />
       <div className="mt-8 grid gap-4 md:grid-cols-4">
         {items.map(([title, copy, Icon]) => (
@@ -532,7 +532,7 @@ function SupportSlide({ slide }) {
 
 function RoadmapSlide({ slide }) {
   return (
-    <div className="grid h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.92fr_1.08fr]">
+    <div className="grid min-h-full gap-6 p-7 md:p-12 lg:grid-cols-[0.92fr_1.08fr]">
       <div className="flex flex-col justify-center">
         <SlideIntro {...slide} />
         <div className="mt-8 rounded-[var(--radius-md)] bg-white/78 p-5 shadow-[var(--shadow-sm)]">
@@ -559,7 +559,7 @@ function RoadmapSlide({ slide }) {
 
 function ClosingSlide({ slide }) {
   return (
-    <div className="relative flex h-full items-center overflow-hidden bg-[var(--color-primary-deep)] p-7 text-white md:p-12">
+    <div className="relative flex min-h-full items-center overflow-hidden bg-[var(--color-primary-deep)] p-7 text-white md:p-12">
       <div className="absolute inset-y-0 right-0 w-1/2 bg-[linear-gradient(135deg,rgba(242,197,114,0.25),rgba(255,255,255,0.08))]" />
       <div className="relative z-10 max-w-4xl">
         <SlideIntro {...slide} light />
